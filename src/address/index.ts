@@ -9,6 +9,7 @@ export {
   addressFormat,
   findRegion,
 } from './address-format';
+export { addressLines } from './address-lines';
 export {
   ADDRESS_MAX_LENGTHS,
   type AddressCheck,
@@ -16,4 +17,3 @@ export {
   checkAddress,
   isAddressEmpty,
 } from './check-address';
-export { formatAddress } from './format-address';

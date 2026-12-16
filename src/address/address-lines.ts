@@ -57,8 +57,8 @@ function joinRow(pieces: Piece[]): string {
 // The lines of an address as its country writes them: its parts in the country's order with the country's own
 // separators ("Cupertino, CA 95014", "10115 Berlin", "São Paulo-SP"), skipping parts it lacks; the country itself is
 // left to the caller, who names it in the reader's language
-export function formatAddress(address: Address): string[] {
-  const addressLines = [address.line1, address.line2]
+export function addressLines(address: Address): string[] {
+  const streetLines = [address.line1, address.line2]
     .map((line) => line?.trim())
     .filter(Boolean)
     .join('\n');
@@ -66,7 +66,7 @@ export function formatAddress(address: Address): string[] {
     .split('%n')
     .map((row) => joinRow(rowPieces(row, address)))
     .join('\n')
-    .replace(LINES_MARK, addressLines)
+    .replace(LINES_MARK, streetLines)
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { formatAddress } from './format-address';
+import { addressLines } from './address-lines';
 
-describe('formatAddress', () => {
+describe('addressLines', () => {
   it('lays the parts out as the country writes them, with its separators', () => {
     assert.deepEqual(
-      formatAddress({
+      addressLines({
         countryCode: 'US',
         line1: '1 Infinite Loop',
         city: 'Cupertino',
@@ -15,11 +15,11 @@ describe('formatAddress', () => {
       ['1 Infinite Loop', 'Cupertino, CA 95014'],
     );
     assert.deepEqual(
-      formatAddress({ countryCode: 'DE', line1: 'Unter den Linden 1', city: 'Berlin', postalCode: '10115' }),
+      addressLines({ countryCode: 'DE', line1: 'Unter den Linden 1', city: 'Berlin', postalCode: '10115' }),
       ['Unter den Linden 1', '10115 Berlin'],
     );
     assert.deepEqual(
-      formatAddress({
+      addressLines({
         countryCode: 'BR',
         line1: 'Av. Paulista, 1000',
         dependentLocality: 'Bela Vista',
@@ -33,7 +33,7 @@ describe('formatAddress', () => {
 
   it('gives each address line a line of its own', () => {
     assert.deepEqual(
-      formatAddress({
+      addressLines({
         countryCode: 'IN',
         line1: 'Plot 12, Road 3',
         line2: 'Banjara Hills',
@@ -46,25 +46,25 @@ describe('formatAddress', () => {
   });
 
   it('drops a separator whose part is missing', () => {
-    assert.deepEqual(formatAddress({ countryCode: 'US', line1: '1 Main St', city: 'Springfield', region: 'IL' }), [
+    assert.deepEqual(addressLines({ countryCode: 'US', line1: '1 Main St', city: 'Springfield', region: 'IL' }), [
       '1 Main St',
       'Springfield, IL',
     ]);
-    assert.deepEqual(formatAddress({ countryCode: 'US', line1: '1 Main St', region: 'IL', postalCode: '62701' }), [
+    assert.deepEqual(addressLines({ countryCode: 'US', line1: '1 Main St', region: 'IL', postalCode: '62701' }), [
       '1 Main St',
       'IL 62701',
     ]);
   });
 
   it('keeps text after the address lines on the last of them', () => {
-    assert.deepEqual(formatAddress({ countryCode: 'JP', line1: '1-1 Chiyoda', line2: 'Chiyoda-ku', region: 'Tokyo' }), [
+    assert.deepEqual(addressLines({ countryCode: 'JP', line1: '1-1 Chiyoda', line2: 'Chiyoda-ku', region: 'Tokyo' }), [
       '1-1 Chiyoda',
       'Chiyoda-ku, Tokyo',
     ]);
   });
 
   it("uses Google's default layout for a country without one", () => {
-    assert.deepEqual(formatAddress({ countryCode: 'AQ', line1: 'McMurdo Station', city: 'Ross Island' }), [
+    assert.deepEqual(addressLines({ countryCode: 'AQ', line1: 'McMurdo Station', city: 'Ross Island' }), [
       'McMurdo Station',
       'Ross Island',
     ]);

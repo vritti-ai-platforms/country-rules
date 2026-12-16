@@ -14,7 +14,7 @@ How each of 249 countries writes an address, from Google's address data.
 - `addressFormat(countryCode)`: the parts in the country's order (`rows`), which are `required`, their local names
   (State, PIN code, Emirate, …), the postal code pattern and example, and the regions to pick from.
 - `checkAddress(input)`: checks an address against its country and returns it tidied, or the issues per part.
-- `formatAddress(address)`: the lines of an address as its country writes them, with its separators ("Cupertino, CA 95014", "10115 Berlin"), skipping the parts it lacks; the country is left to the caller.
+- `addressLines(address)`: the lines of an address as its country writes them, with its separators ("Cupertino, CA 95014", "10115 Berlin"), skipping the parts it lacks; the country is left to the caller.
 - `findRegion`, `isAddressEmpty`, `ADDRESS_MAX_LENGTHS`, `AddressPartValues` and the address types.
 
 ## `/identifiers`
