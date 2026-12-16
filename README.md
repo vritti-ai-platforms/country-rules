@@ -15,6 +15,7 @@ How each of 249 countries writes an address, from Google's address data.
   (State, PIN code, Emirate, …), the postal code pattern and example, and the regions to pick from.
 - `checkAddress(input)`: checks an address against its country and returns it tidied, or the issues per part.
 - `addressLines(address)`: the lines of an address as its country writes them, with its separators ("Cupertino, CA 95014", "10115 Berlin"), skipping the parts it lacks; the country is left to the caller.
+- `addressText(address, { locale?, singleLine? })`: those lines followed by the country named in the reader's language (English by default), one per line or joined with commas; `countryName(code, locale?)` gives the name alone.
 - `findRegion`, `isAddressEmpty`, `ADDRESS_MAX_LENGTHS`, `AddressPartValues` and the address types.
 
 ## `/identifiers`

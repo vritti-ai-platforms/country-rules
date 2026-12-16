@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { addressLines } from './address-lines';
+import { addressLines, addressText } from './address-lines';
 
 describe('addressLines', () => {
   it('lays the parts out as the country writes them, with its separators', () => {
@@ -68,5 +68,18 @@ describe('addressLines', () => {
       'McMurdo Station',
       'Ross Island',
     ]);
+  });
+});
+
+describe('addressText', () => {
+  const address = { countryCode: 'DE', line1: 'Unter den Linden 1', city: 'Berlin', postalCode: '10115' };
+
+  it('ends with the country named in English unless told the language', () => {
+    assert.equal(addressText(address), 'Unter den Linden 1\n10115 Berlin\nGermany');
+    assert.equal(addressText(address, { locale: 'de-DE' }), 'Unter den Linden 1\n10115 Berlin\nDeutschland');
+  });
+
+  it('puts every line on one, separated by commas', () => {
+    assert.equal(addressText(address, { singleLine: true }), 'Unter den Linden 1, 10115 Berlin, Germany');
   });
 });

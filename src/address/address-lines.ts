@@ -71,3 +71,31 @@ export function addressLines(address: Address): string[] {
     .map((line) => line.trim())
     .filter(Boolean);
 }
+
+// One Intl.DisplayNames per language, reused: building one costs far more than reading a name from it
+const countryNames = new Map<string, Intl.DisplayNames>();
+
+// A country's name in a language (BCP 47 tag, English when absent), or its code where the runtime has no name for it
+export function countryName(countryCode: string, locale = 'en'): string {
+  let names = countryNames.get(locale);
+  if (!names) {
+    names = new Intl.DisplayNames([locale], { type: 'region' });
+    countryNames.set(locale, names);
+  }
+  return names.of(countryCode.toUpperCase()) ?? countryCode;
+}
+
+export interface AddressTextOptions {
+  // The language the country is named in (BCP 47 tag); English when absent
+  locale?: string;
+  // Joins the lines with commas, for a table cell, a sentence or a one-line field
+  singleLine?: boolean;
+}
+
+// An address as text: its lines as its country writes them (see addressLines), then its country named in the reader's
+// language, one per line or all on one
+export function addressText(address: Address, options: AddressTextOptions = {}): string {
+  return [...addressLines(address), countryName(address.countryCode, options.locale)].join(
+    options.singleLine ? ', ' : '\n',
+  );
+}
