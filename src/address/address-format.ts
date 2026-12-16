@@ -157,12 +157,17 @@ function layoutRows(format: string): AddressPart[][] {
   return rows;
 }
 
+// The country's format string ("%N%n%O%n%A%n%Z %C"), or Google's default for a country without one
+export function countryLayout(countryCode: string): string {
+  return COUNTRIES[countryCode.toUpperCase()]?.format ?? DEFAULT_FORMAT;
+}
+
 // The address layout, rules and regions of a country, from Google's address data; a country without data gets
 // Google's defaults (address lines and a required city)
 export function addressFormat(countryCode: string): AddressFormat {
   const code = countryCode.toUpperCase();
   const data = COUNTRIES[code] ?? {};
-  const rows = layoutRows(data.format ?? DEFAULT_FORMAT);
+  const rows = layoutRows(countryLayout(code));
   const used = new Set(rows.flat());
   // Google requires the street address (A) in every country; it is kept required even if the data ever drops it
   const letters = new Set(['A', ...(data.require ?? DEFAULT_REQUIRE)]);

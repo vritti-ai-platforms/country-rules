@@ -1,6 +1,6 @@
 {
   "name": "@vritti/country-rules",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Each country's rules as data: how its addresses are written and checked, and how its tax registrations, tax IDs, personal and company IDs are checked and displayed",
   "license": "MIT",
   "repository": {

@@ -16,3 +16,4 @@ export {
   checkAddress,
   isAddressEmpty,
 } from './check-address';
+export { formatAddress } from './format-address';
