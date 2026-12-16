@@ -1,0 +1,51 @@
+{
+  "name": "@vritti/country-rules",
+  "version": "0.1.0",
+  "description": "Each country's rules as data: how its addresses are written and checked, and how its tax registrations, tax IDs, personal and company IDs are checked and displayed",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "files": [
+    "dist",
+    "NOTICE.md"
+  ],
+  "exports": {
+    "./address": {
+      "import": {
+        "types": "./dist/address.d.ts",
+        "default": "./dist/address.js"
+      },
+      "require": {
+        "types": "./dist/address.d.cts",
+        "default": "./dist/address.cjs"
+      }
+    },
+    "./identifiers": {
+      "import": {
+        "types": "./dist/identifiers.d.ts",
+        "default": "./dist/identifiers.js"
+      },
+      "require": {
+        "types": "./dist/identifiers.d.cts",
+        "default": "./dist/identifiers.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.src.json && tsup",
+    "type-check": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test 'src/**/*.test.ts'",
+    "check": "biome check --write .",
+    "generate:address": "node scripts/generate-address-data.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "@types/node": "^24.13.3",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.13",
+    "typescript": "^5.9.3"
+  }
+}
